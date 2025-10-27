@@ -1,0 +1,32 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block titulo %}Pizzeria | Productos{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <div class="wrapper">
+        <header class="main-header">
+            <h1><a href="{% url 'productos:listar_productos' %}">🛒 Pizzeria</a></h1>
+            <nav class="main-nav">
+                <a href="{% url 'productos:listar_productos' %}">📦 Productos</a>
+                <a href="{% url 'productos:crear_producto' %}">➕ Nuevo Producto</a>
+                <a href="{% url 'proveedores:listar_proveedores' %}">🚚 Proveedores</a>
+                <a href="{% url 'proveedores:crear_proveedor' %}">➕ Nuevo Proveedor</a>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            {% block contenido %}{% endblock %}
+        </main>
+
+        <footer class="main-footer">
+            <p>© 2024 Elektra - Aplicación de Gestión de Productos</p>
+        </footer>
+    </div>
+</body>
+</html>

@@ -1,0 +1,27 @@
+{% extends 'productos/base.html' %}
+{% block titulo %}{{ producto.nombre_producto }} | Elektra{% endblock %}
+
+{% block contenido %}
+<article class="product-detail">
+    <div class="product-banner">
+        {% if producto.imagen_producto %}
+            <img src="{{ producto.imagen_producto.url }}" alt="{{ producto.nombre_producto }}" class="detail-photo">
+        {% else %}
+            <div class="detail-placeholder">🖼️</div>
+        {% endif %}
+        <div class="product-info">
+            <h1>{{ producto.nombre_producto }}</h1>
+            <p class="product-category">{{ producto.categoria }}</p>
+            <p class="product-price">Precio: ${{ producto.precio|floatformat:2 }}</p>
+            <p class="product-stock">Stock: {{ producto.stock }} unidades</p>
+            <p class="product-description">Descripción: {{ producto.descripcion|default:"No hay descripción disponible." }}</p>
+            <p class="product-provider">Proveedor: <a href="{% url 'proveedores:detalle_proveedor' producto.id_proveedor.pk %}">{{ producto.id_proveedor.nombre }}</a></p>
+        </div>
+    </div>
+
+    <div class="detail-actions">
+        <a href="{% url 'productos:editar_producto' producto.pk %}" class="btn btn-secondary">✏️ Editar</a>
+        <a href="{% url 'productos:borrar_producto' producto.pk %}" class="btn btn-danger">🗑️ Borrar</a>
+    </div>
+</article>
+{% endblock %}

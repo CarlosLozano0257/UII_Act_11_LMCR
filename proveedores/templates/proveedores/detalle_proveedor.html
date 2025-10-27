@@ -1,0 +1,32 @@
+{% extends 'productos/base.html' %}
+{% block titulo %}{{ proveedor.nombre }} | Elektra{% endblock %}
+
+{% block contenido %}
+<article class="supplier-detail">
+    <div class="supplier-info">
+        <h1>{{ proveedor.nombre }}</h1>
+        <p>Dirección: {{ proveedor.direccion|default:"No especificada" }}</p>
+        <p>Teléfono: {{ proveedor.telefono|default:"No especificado" }}</p>
+        <p>Email: {{ proveedor.email|default:"No especificado" }}</p>
+        <p>País: {{ proveedor.pais|default:"No especificado" }}</p>
+    </div>
+
+    <div class="detail-actions">
+        <a href="{% url 'proveedores:editar_proveedor' proveedor.pk %}" class="btn btn-secondary">✏️ Editar</a>
+        <a href="{% url 'proveedores:borrar_proveedor' proveedor.pk %}" class="btn btn-danger">🗑️ Borrar</a>
+    </div>
+
+    <section class="products-from-supplier">
+        <h2>Productos de este Proveedor</h2>
+        {% if proveedor.productos.all %}
+        <ul class="product-list-mini">
+            {% for producto in proveedor.productos.all %}
+            <li><a href="{% url 'productos:detalle_producto' producto.pk %}">{{ producto.nombre_producto }} - ${{ producto.precio|floatformat:2 }}</a></li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p class="empty-message">Este proveedor no tiene productos asociados.</p>
+        {% endif %}
+    </section>
+</article>
+{% endblock %}

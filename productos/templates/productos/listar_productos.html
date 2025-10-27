@@ -1,0 +1,28 @@
+{% extends 'productos/base.html' %}
+{% block titulo %}Productos | Elektra{% endblock %}
+
+{% block contenido %}
+<div class="page-header">
+    <h2>Catálogo de Productos</h2>
+    <a href="{% url 'productos:crear_producto' %}" class="btn btn-primary">+ Agregar Producto</a>
+</div>
+
+<ul class="product-grid">
+    {% for producto in productos %}
+    <li class="product-card">
+        <a href="{% url 'productos:detalle_producto' producto.pk %}">
+            {% if producto.imagen_producto %}
+                <img src="{{ producto.imagen_producto.url }}" alt="{{ producto.nombre_producto }}" class="product-img">
+            {% else %}
+                <div class="product-placeholder">🖼️</div>
+            {% endif %}
+            <h3>{{ producto.nombre_producto }}</h3>
+            <p class="product-category">{{ producto.categoria }}</p>
+            <p class="product-price">${{ producto.precio|floatformat:2 }}</p>
+        </a>
+    </li>
+    {% empty %}
+    <li class="no-products">No hay productos registrados.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

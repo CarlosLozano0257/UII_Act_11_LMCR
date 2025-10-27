@@ -1,0 +1,14 @@
+{% extends 'productos/base.html' %}
+{% block titulo %}Eliminar Proveedor | Elektra{% endblock %}
+
+{% block contenido %}
+<h2>¿Estás seguro de que quieres borrar al proveedor "{{ proveedor.nombre }}"?</h2>
+<p>Esta acción eliminará todos los productos asociados a este proveedor.</p>
+<form method="post">
+    {% csrf_token %}
+    <div class="actions">
+        <button type="submit" class="btn btn-danger">Sí, Borrar</button>
+        <a href="{% url 'proveedores:detalle_proveedor' proveedor.pk %}" class="btn">Cancelar</a>
+    </div>
+</form>
+{% endblock %}
